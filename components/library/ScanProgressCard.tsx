@@ -30,7 +30,7 @@ export function ScanProgressCard() {
           </span>
           <span className="text-xs text-fg-muted tabular-nums">
             {progress && progress.total > 0
-              ? `${progress.processed.toLocaleString()} of ${progress.total.toLocaleString()} files · ${progress.inserted.toLocaleString()} new`
+              ? `${progress.processed.toLocaleString()} of ${progress.total.toLocaleString()} files, ${progress.inserted.toLocaleString()} new`
               : 'Counting files'}
           </span>
         </div>

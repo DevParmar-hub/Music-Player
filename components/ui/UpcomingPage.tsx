@@ -7,13 +7,11 @@ import { Page, PageHeader } from './PageHeader';
 
 /** Placeholder for views whose stage has not been built yet. */
 export function UpcomingPage({
-  eyebrow,
   title,
   icon,
   heading,
   children,
 }: {
-  eyebrow: string;
   title: string;
   icon: ReactNode;
   heading: string;
@@ -21,7 +19,7 @@ export function UpcomingPage({
 }) {
   return (
     <Page>
-      <PageHeader eyebrow={eyebrow} title={title} />
+      <PageHeader title={title} />
       <EmptyState icon={icon} title={heading}>
         {children}
       </EmptyState>

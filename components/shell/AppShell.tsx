@@ -13,18 +13,19 @@ import { useLibrary } from '@/lib/stores/library';
 import { useScan } from '@/lib/stores/scan';
 import { resolveTheme, useSettings } from '@/lib/stores/settings';
 import { CommandPalette } from './CommandPalette';
-import { NavRail } from './NavRail';
+import { CdChanger, CHANGER_SPACE } from './CdChanger';
 import { PlayerBar } from './PlayerBar';
 import { QueueDrawer } from './QueueDrawer';
 
 /**
- * Persistent frame around every page: rail, content, queue drawer and
- * player bar. Also owns app-wide effects: settings, theme, scan events,
+ * Persistent frame around every page: the CD changer, content, queue
+ * drawer and player bar. Also owns app-wide effects: settings, theme, scan events,
  * the player session, media keys and shortcuts.
  */
 export function AppShell({ children }: { children: ReactNode }) {
   const theme = useSettings((state) => state.theme);
   const motionLevel = useSettings((state) => state.motion);
+  const tucked = useSettings((state) => state.changerTucked);
 
   useEffect(() => {
     useSettings.getState().hydrate();
@@ -87,14 +88,17 @@ export function AppShell({ children }: { children: ReactNode }) {
       </a>
 
       <div className="grid h-dvh grid-rows-[minmax(0,1fr)_auto]">
-        <div className="flex min-h-0">
-          <NavRail />
-          <div className="relative min-w-0 flex-1">
-            <main id="main" className="h-full overflow-y-auto">
-              {children}
-            </main>
-            <QueueDrawer />
-          </div>
+        <div className="relative min-h-0">
+          {/* Content keeps clear of the changer floating over its left edge. */}
+          <main
+            id="main"
+            className="h-full overflow-y-auto transition-[padding] duration-500 ease-out"
+            style={{ paddingLeft: tucked ? CHANGER_SPACE.tucked : CHANGER_SPACE.open }}
+          >
+            {children}
+          </main>
+          <CdChanger />
+          <QueueDrawer />
         </div>
         <PlayerBar />
       </div>

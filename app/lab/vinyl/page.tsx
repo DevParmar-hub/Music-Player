@@ -7,7 +7,7 @@ import dynamic from 'next/dynamic';
 const VinylLab = dynamic(() => import('@/components/vinyl/VinylLab'), {
   ssr: false,
   loading: () => (
-    <div className="flex h-[calc(100dvh-84px)] items-center justify-center text-sm text-fg-muted">
+    <div className="flex h-[calc(100dvh-100px)] items-center justify-center text-sm text-fg-muted">
       Setting up the turntable…
     </div>
   ),

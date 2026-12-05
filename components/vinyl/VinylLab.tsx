@@ -65,7 +65,7 @@ export default function VinylLab() {
   const skip = () => timeline?.progress(1).pause();
 
   return (
-    <div className="relative h-[calc(100dvh-84px)] min-h-[520px]">
+    <div className="relative h-[calc(100dvh-100px)] min-h-[520px]">
       {/* Clicking the scene skips the intro, as it will in Now Playing. */}
       <div className="absolute inset-0" onClick={skip}>
         <VinylScene theme={theme} labelUrl={labelUrl} onTimeline={handleTimeline} />
@@ -73,8 +73,7 @@ export default function VinylLab() {
 
       <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between p-8">
         <div className="flex flex-col gap-1">
-          <span className="text-xs font-medium tracking-[0.18em] text-fg-subtle uppercase">Lab</span>
-          <h1 className="font-display text-4xl text-fg">Record player test</h1>
+          <h1 className="text-[36px] font-extrabold tracking-[-0.02em] text-fg [font-stretch:80%]">Record player test</h1>
           <p className="max-w-sm text-sm text-fg-muted">
             Rough shapes to judge the intro&apos;s timing and camera. Real materials and detail
             come in Stage 5. Click the scene to skip.

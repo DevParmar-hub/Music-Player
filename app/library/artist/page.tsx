@@ -67,21 +67,20 @@ function ArtistView() {
     return (
       <EmptyState icon={<MicVocal className="size-6" />} title="Artist not found">
         They may have been removed by the last scan.{' '}
-        <Link href="/artists" className="text-accent-text hover:underline">
+        <Link href="/library/artists" className="text-accent-text hover:underline">
           Back to artists
         </Link>
       </EmptyState>
     );
   }
 
-  const source = `Artist · ${artist.name}`;
+  const source = artist.name;
   const play = (shuffle: boolean) => usePlayer.getState().playTracks(songs, { source, shuffle });
   const shownSongs = showAllSongs ? songs : songs.slice(0, SONGS_PREVIEW);
 
   return (
     <div className="flex flex-col gap-12">
       <CollectionHero
-        eyebrow="Artist"
         title={artist.name}
         artworkHash={artist.artworkHash}
         round
@@ -89,7 +88,7 @@ function ArtistView() {
           pluralize(artistAlbums.length, 'album'),
           pluralize(songs.length, 'song'),
           describeDuration(totalDuration(songs)),
-        ].join(' · ')}
+        ].join(', ')}
         actions={
           <>
             <Button variant="primary" icon={<Play className="size-4 fill-current" />} onClick={() => play(false)}>
@@ -109,14 +108,14 @@ function ArtistView() {
 
       {popular.length > 0 && (
         <section className="flex flex-col gap-3">
-          <h2 className="font-display text-3xl text-fg">Popular</h2>
+          <h2 className="text-2xl font-bold tracking-[-0.01em] text-fg">Popular</h2>
           <TrackList tracks={popular} variant="compact" source={source} />
         </section>
       )}
 
       {artistAlbums.length > 0 && (
         <section className="flex flex-col gap-5">
-          <h2 className="font-display text-3xl text-fg">Albums</h2>
+          <h2 className="text-2xl font-bold tracking-[-0.01em] text-fg">Albums</h2>
           <CardGrid>
             {artistAlbums.map((album) => (
               <AlbumCard key={album.id} album={album} tracks={tracksByAlbum.get(album.id) ?? []} />
@@ -126,7 +125,7 @@ function ArtistView() {
       )}
 
       <section className="flex flex-col gap-3">
-        <h2 className="font-display text-3xl text-fg">All songs</h2>
+        <h2 className="text-2xl font-bold tracking-[-0.01em] text-fg">All songs</h2>
         <TrackList tracks={shownSongs} variant="library" source={source} queue={{ tracks: songs, offset: 0 }} />
         {songs.length > SONGS_PREVIEW && (
           <Button variant="ghost" size="sm" className="self-start" onClick={() => setShowAllSongs(!showAllSongs)}>

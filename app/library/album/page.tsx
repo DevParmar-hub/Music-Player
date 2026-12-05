@@ -59,25 +59,24 @@ function AlbumView() {
     return (
       <EmptyState icon={<Disc3 className="size-6" />} title="Album not found">
         It may have been removed by the last scan.{' '}
-        <Link href="/albums" className="text-accent-text hover:underline">
+        <Link href="/library/albums" className="text-accent-text hover:underline">
           Back to albums
         </Link>
       </EmptyState>
     );
   }
 
-  const source = `Album · ${album.title}`;
+  const source = album.title;
   const play = (shuffle: boolean) => usePlayer.getState().playTracks(songs, { source, shuffle });
 
   return (
     <div className="flex flex-col gap-12">
       <CollectionHero
-        eyebrow="Album"
         title={album.title}
         artworkHash={album.artworkHash}
         subtitle={
           album.artistId !== null ? (
-            <Link href={`/artist?id=${album.artistId}`} className="font-medium hover:underline">
+            <Link href={`/library/artist?id=${album.artistId}`} className="font-medium hover:underline">
               {album.artistName}
             </Link>
           ) : (
@@ -86,7 +85,7 @@ function AlbumView() {
         }
         meta={[album.year, pluralize(songs.length, 'song'), describeDuration(totalDuration(songs))]
           .filter(Boolean)
-          .join(' · ')}
+          .join(', ')}
         actions={
           <>
             <Button variant="primary" icon={<Play className="size-4 fill-current" />} onClick={() => play(false)}>
@@ -125,7 +124,7 @@ function AlbumView() {
 
       {moreByArtist.length > 0 && (
         <section className="flex flex-col gap-5">
-          <h2 className="font-display text-3xl text-fg">More by {album.artistName}</h2>
+          <h2 className="text-2xl font-bold tracking-[-0.01em] text-fg">More by {album.artistName}</h2>
           <CardGrid>
             {moreByArtist.map((other) => (
               <AlbumCard key={other.id} album={other} tracks={tracksByAlbum.get(other.id) ?? []} />

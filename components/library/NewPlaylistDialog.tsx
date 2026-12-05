@@ -17,7 +17,7 @@ export function NewPlaylistDialog() {
   return (
     <Dialog.Root open={tracks !== null} onOpenChange={(open) => !open && close()}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 animate-[menu-in_160ms_ease-out] bg-ink-950/50 backdrop-blur-sm" />
+        <Dialog.Overlay className="fixed inset-0 z-50 animate-[menu-in_160ms_ease-out] bg-black/50 backdrop-blur-sm" />
         <Dialog.Content className="fixed top-1/2 left-1/2 z-50 w-[min(420px,calc(100vw-32px))] -translate-x-1/2 -translate-y-1/2 animate-[menu-in_180ms_ease-out] rounded-3xl border border-border bg-surface p-6 shadow-float">
           {/* Remounts per opening, so the form always starts empty. */}
           {tracks && <NewPlaylistForm tracks={tracks} onDone={close} />}
@@ -48,14 +48,14 @@ function NewPlaylistForm({ tracks, onDone }: { tracks: Track[]; onDone: () => vo
   return (
     <form onSubmit={submit} className="flex flex-col gap-5">
       <div className="flex flex-col gap-1">
-        <Dialog.Title className="font-display text-3xl text-fg">New playlist</Dialog.Title>
+        <Dialog.Title className="text-2xl font-bold tracking-[-0.01em] text-fg">New playlist</Dialog.Title>
         <Dialog.Description className="text-sm text-fg-muted">
           {tracks.length > 0 ? `${pluralize(tracks.length, 'song')} will be added.` : 'Start an empty playlist.'}
         </Dialog.Description>
       </div>
 
       <label className="flex flex-col gap-1.5">
-        <span className="text-xs font-medium tracking-wide text-fg-subtle uppercase">Name</span>
+        <span className="text-sm font-medium text-fg-muted">Name</span>
         <input
           autoFocus
           value={name}

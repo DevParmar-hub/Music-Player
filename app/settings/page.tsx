@@ -26,7 +26,7 @@ import type { LibraryRoot, ScanProgress } from '@/lib/tauri/types';
 export default function SettingsPage() {
   return (
     <Page>
-      <PageHeader eyebrow="Settings" title="Make it yours" />
+      <PageHeader title="Settings" />
       <AppearanceSection />
       <PlaybackSection />
       <LibrarySection />
@@ -145,19 +145,22 @@ function ModeCard({
 
 function VinylPreview() {
   return (
-    <div className="relative size-16 rounded-full bg-ink-950 shadow-float ring-1 ring-white/10">
+    <div className="relative size-16 rounded-full bg-black shadow-float ring-1 ring-white/10">
       <div className="absolute inset-2 rounded-full border border-white/10" />
       <div className="absolute inset-4 rounded-full border border-white/10" />
-      <div className="absolute inset-[22px] rounded-full bg-gradient-to-br from-teal-400 to-pink-500" />
+      <div className="absolute inset-[22px] rounded-full bg-pink-500" />
     </div>
   );
 }
 
 function StudioPreview() {
   return (
-    <div className="relative">
-      <div className="absolute -inset-3 rounded-2xl bg-gradient-to-br from-teal-500/40 to-pink-500/30 blur-xl" />
-      <div className="relative size-14 rounded-lg bg-gradient-to-br from-teal-600 to-pink-600 shadow-float" />
+    <div className="flex items-end gap-2">
+      <div className="size-14 rounded-lg bg-surface-3 shadow-float" />
+      <div className="mb-1 flex flex-col gap-1">
+        <span className="h-1.5 w-10 rounded-full bg-fg-muted/60" />
+        <span className="h-1.5 w-6 rounded-full bg-fg-subtle/40" />
+      </div>
     </div>
   );
 }
@@ -394,7 +397,7 @@ function Section({
     <section className="flex flex-col gap-5 rounded-3xl border border-border bg-surface/50 p-6">
       <div className="flex items-center justify-between gap-4">
         <div className="flex flex-col gap-0.5">
-          <h2 className="font-display text-3xl text-fg">{title}</h2>
+          <h2 className="text-2xl font-bold tracking-[-0.01em] text-fg">{title}</h2>
           {hint && <p className="text-sm text-fg-muted">{hint}</p>}
         </div>
         {actions && <div className="flex items-center gap-2">{actions}</div>}

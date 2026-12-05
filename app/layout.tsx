@@ -1,26 +1,22 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Bricolage_Grotesque, Doto } from "next/font/google";
 
 import { AppShell } from "@/components/shell/AppShell";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// One playful family for the whole app. Its width and optical-size
+// axes let headlines go narrow and heavy while lists stay readable.
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
   subsets: ["latin"],
+  axes: ["opsz", "wdth"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+// Dot-matrix face, used only on the changer's little LCD.
+const doto = Doto({
+  variable: "--font-doto",
   subsets: ["latin"],
-});
-
-// Display face for large titles and Now Playing: a warm serif that
-// suits the vintage record-player story.
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
+  axes: ["ROND"],
 });
 
 export const metadata: Metadata = {
@@ -45,7 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       data-theme="dark"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable}`}
+      className={`${bricolage.variable} ${doto.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />

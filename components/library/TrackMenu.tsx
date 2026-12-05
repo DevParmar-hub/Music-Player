@@ -109,12 +109,12 @@ function TrackMenuItems({ tracks, source }: { tracks: Track[]; source?: string }
             {single.favorite ? 'Remove from liked songs' : 'Like'}
           </ContextMenu.Item>
           {single.albumId !== null && (
-            <ContextMenu.Item className={ITEM} onSelect={() => router.push(`/album?id=${single.albumId}`)}>
+            <ContextMenu.Item className={ITEM} onSelect={() => router.push(`/library/album?id=${single.albumId}`)}>
               <Disc3 className={ICON} /> Go to album
             </ContextMenu.Item>
           )}
           {single.artistId !== null && (
-            <ContextMenu.Item className={ITEM} onSelect={() => router.push(`/artist?id=${single.artistId}`)}>
+            <ContextMenu.Item className={ITEM} onSelect={() => router.push(`/library/artist?id=${single.artistId}`)}>
               <MicVocal className={ICON} /> Go to artist
             </ContextMenu.Item>
           )}

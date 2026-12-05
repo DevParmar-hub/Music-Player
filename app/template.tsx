@@ -3,20 +3,17 @@
 import type { ReactNode } from 'react';
 import { motion } from 'motion/react';
 
-import { useSettings } from '@/lib/stores/settings';
-
 /**
- * Remounts on every navigation (see Next's template.js), giving each
- * page a soft entrance. "Calm" keeps only the fade.
+ * Remounts on every top-level navigation (see Next's template.js). Only
+ * a short fade: the changer's arm and spinning disc are the real
+ * transition, so the page itself stays still.
  */
 export default function Template({ children }: { children: ReactNode }) {
-  const calm = useSettings((state) => state.motion !== 'full');
-
   return (
     <motion.div
-      initial={calm ? { opacity: 0 } : { opacity: 0, y: 12, filter: 'blur(4px)' }}
-      animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-      transition={{ duration: calm ? 0.2 : 0.45, ease: [0.22, 1, 0.36, 1] }}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.18, ease: 'easeOut' }}
       className="min-h-full"
     >
       {children}

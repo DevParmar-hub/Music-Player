@@ -36,9 +36,8 @@ export default function ArtistsPage() {
   return (
     <Page>
       <PageHeader
-        eyebrow="Library"
         title="Artists"
-        description={artists.length > 0 && pluralize(artists.length, 'artist')}
+        count={artists.length > 0 && pluralize(artists.length, 'artist')}
       />
       <LibraryGate>
         <div className="flex flex-col gap-6">

@@ -49,9 +49,8 @@ export default function AlbumsPage() {
   return (
     <Page>
       <PageHeader
-        eyebrow="Library"
         title="Albums"
-        description={albums.length > 0 && pluralize(albums.length, 'album')}
+        count={albums.length > 0 && pluralize(albums.length, 'album')}
       />
       <LibraryGate>
         <div className="flex flex-col gap-6">

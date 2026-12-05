@@ -47,6 +47,8 @@ export const useScan = create<ScanStore>((set, get) => {
           // Not running inside Tauri.
         });
 
+      // Listening fails outside the app window (browser preview); a
+      // failed subscription simply means there is nothing to listen to.
       const subscriptions = [
         api.onScanProgress((progress) =>
           set({
@@ -58,12 +60,10 @@ export const useScan = create<ScanStore>((set, get) => {
           set((state) => ({ libraryVersion: state.libraryVersion + 1 }));
           get().refresh();
         }),
-      ];
+      ].map((subscription) => subscription.catch(() => null));
 
       return () => {
-        subscriptions.forEach((subscription) =>
-          subscription.then((unlisten) => unlisten()).catch(() => {}),
-        );
+        subscriptions.forEach((subscription) => subscription.then((unlisten) => unlisten?.()));
       };
     },
 

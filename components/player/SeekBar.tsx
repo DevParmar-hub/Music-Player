@@ -99,19 +99,17 @@ export function SeekBar() {
       >
         <div
           className={cn(
-            'relative h-1 w-full overflow-hidden rounded-full bg-surface-3 transition-[height] duration-150 group-hover:h-1.5',
+            'relative h-1 w-full rounded-full bg-surface-3 transition-[height] duration-150 group-hover:h-1.5',
             active && 'h-1.5',
           )}
         >
-          {/* Solid teal when paused... */}
-          <div className="absolute inset-y-0 left-0 bg-accent" style={{ width: `${percent}%` }} />
-          {/* ...a full-width gradient revealed up to the playhead while playing. */}
+          {/* Teal fill; it glows like an LED while music plays. */}
           <div
             className={cn(
-              'absolute inset-0 bg-gradient-to-r from-teal-500 to-pink-400 transition-opacity duration-500',
-              playing ? 'opacity-100' : 'opacity-0',
+              'absolute inset-y-0 left-0 rounded-full bg-accent transition-shadow duration-500',
+              playing && 'shadow-[0_0_8px_rgb(0_207_196/0.7)]',
             )}
-            style={{ clipPath: `inset(0 ${100 - percent}% 0 0)` }}
+            style={{ width: `${percent}%` }}
           />
         </div>
 

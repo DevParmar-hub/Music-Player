@@ -50,7 +50,7 @@ export function PlayerBar() {
   return (
     <footer
       aria-label="Player"
-      className="relative z-10 grid h-[84px] grid-cols-[1fr_minmax(0,560px)_1fr] items-center gap-6 border-t border-border bg-surface/75 px-5 backdrop-blur-xl"
+      className="metal relative z-10 mx-4 mb-4 grid h-[84px] grid-cols-[1fr_minmax(0,560px)_1fr] items-center gap-6 rounded-[22px] px-5"
     >
       {/* Track */}
       <div className="flex min-w-0 items-center gap-3">
@@ -73,7 +73,7 @@ export function PlayerBar() {
           <span className="flex min-w-0 items-center gap-2 text-sm font-medium text-fg">
             {hasTrack && <PlayingBars playing={playing} className="shrink-0" />}
             {track?.albumId != null ? (
-              <Link href={`/album?id=${track.albumId}`} className="truncate hover:underline">
+              <Link href={`/library/album?id=${track.albumId}`} className="truncate hover:underline">
                 {track.title}
               </Link>
             ) : (
@@ -84,7 +84,7 @@ export function PlayerBar() {
             {!track ? (
               'Pick a song to start listening'
             ) : track.artistId !== null ? (
-              <Link href={`/artist?id=${track.artistId}`} className="hover:text-fg hover:underline">
+              <Link href={`/library/artist?id=${track.artistId}`} className="hover:text-fg hover:underline">
                 {track.artistName}
               </Link>
             ) : (

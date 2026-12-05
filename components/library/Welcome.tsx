@@ -29,7 +29,7 @@ export function Welcome() {
   const fraction = scanFraction(progress);
 
   return (
-    <section className="relative isolate flex min-h-[calc(100dvh-84px)] flex-col items-center justify-center overflow-hidden px-10 py-16 text-center">
+    <section className="relative isolate flex min-h-[calc(100dvh-100px)] flex-col items-center justify-center overflow-hidden px-10 py-16 text-center">
       <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-10 h-[70%]">
         <Aurora
           colorStops={AURORA_COLORS}
@@ -53,10 +53,10 @@ export function Welcome() {
           trigger="load"
           delay={90}
           stepDuration={0.4}
-          className="max-w-3xl justify-center font-display text-6xl leading-[1.05] tracking-tight text-fg"
+          className="max-w-3xl justify-center text-[72px] leading-[0.92] font-extrabold tracking-[-0.03em] text-fg [font-stretch:75%]"
         />
       ) : (
-        <h1 className="max-w-3xl font-display text-6xl leading-[1.05] tracking-tight text-fg">
+        <h1 className="max-w-3xl text-[72px] leading-[0.92] font-extrabold tracking-[-0.03em] text-fg [font-stretch:75%]">
           Your music, beautifully kept.
         </h1>
       )}
@@ -69,12 +69,12 @@ export function Welcome() {
       {running ? (
         <div role="status" aria-live="polite" className="mt-10 flex w-full max-w-sm flex-col items-center gap-4">
           <p className="text-sm text-fg-muted">
-            <CountUp value={progress?.inserted ?? 0} className="font-display text-5xl text-fg tabular-nums" />
+            <CountUp value={progress?.inserted ?? 0} className="text-[60px] font-extrabold text-fg [font-stretch:75%] tabular-nums" />
             <span className="mt-1 block">songs found so far</span>
           </p>
           <div className="h-1.5 w-full overflow-hidden rounded-full bg-surface-3">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-teal-500 to-pink-400 transition-[width] duration-300"
+              className="h-full rounded-full bg-accent shadow-[0_0_10px_rgb(0_207_196/0.6)] transition-[width] duration-300"
               style={{ width: `${(fraction ?? 0.03) * 100}%` }}
             />
           </div>

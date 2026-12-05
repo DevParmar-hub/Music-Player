@@ -5,7 +5,6 @@ import type { MouseEvent, ReactNode } from 'react';
 import { Play } from 'lucide-react';
 
 import { Artwork } from '@/components/player/Artwork';
-import { Tilt } from '@/components/ui/Tilt';
 import { cn } from '@/lib/cn';
 import { pluralize } from '@/lib/library/select';
 import { usePlayer } from '@/lib/player/store';
@@ -36,38 +35,35 @@ function PlayOverlay({ label, onPlay, round = false }: { label: string; onPlay: 
 }
 
 export function AlbumCard({ album, tracks }: { album: Album; tracks: Track[] }) {
-  const source = `Album · ${album.title}`;
+  const source = album.title;
   const play = () => usePlayer.getState().playTracks(tracks, { source });
 
   return (
     <TrackMenu tracks={tracks} source={source}>
       <div className={cn('group flex flex-col gap-3', OFFSCREEN_CHEAP)}>
-        <Tilt className="aspect-square overflow-hidden rounded-2xl shadow-float">
+        <div className="relative aspect-square overflow-hidden rounded-xl shadow-float">
           <Link
-            href={`/album?id=${album.id}`}
+            href={`/library/album?id=${album.id}`}
             aria-label={`${album.title}${album.artistName ? ` by ${album.artistName}` : ''}`}
             className="block size-full"
           >
-            <Artwork
-              hash={album.artworkHash}
-              className="size-full transition-transform duration-500 group-hover:scale-[1.03]"
-            />
+            <Artwork hash={album.artworkHash} className="size-full" />
           </Link>
           <PlayOverlay label={`Play ${album.title}`} onPlay={play} />
-        </Tilt>
+        </div>
         <div className="flex min-w-0 flex-col px-0.5">
-          <Link href={`/album?id=${album.id}`} className="truncate text-sm font-medium text-fg hover:underline">
+          <Link href={`/library/album?id=${album.id}`} className="truncate text-[15px] font-semibold text-fg hover:underline">
             {album.title}
           </Link>
           <span className="truncate text-xs text-fg-muted">
             {album.artistId !== null ? (
-              <Link href={`/artist?id=${album.artistId}`} className="hover:text-fg hover:underline">
+              <Link href={`/library/artist?id=${album.artistId}`} className="hover:text-fg hover:underline">
                 {album.artistName}
               </Link>
             ) : (
               'Various artists'
             )}
-            {album.year && ` · ${album.year}`}
+            {album.year && `, ${album.year}`}
           </span>
         </div>
       </div>
@@ -76,24 +72,24 @@ export function AlbumCard({ album, tracks }: { album: Album; tracks: Track[] }) 
 }
 
 export function ArtistCard({ artist, tracks }: { artist: Artist; tracks: Track[] }) {
-  const source = `Artist · ${artist.name}`;
+  const source = artist.name;
   const play = () => usePlayer.getState().playTracks(tracks, { source, shuffle: true });
 
   return (
     <TrackMenu tracks={tracks} source={source}>
       <div className={cn('group flex flex-col items-center gap-3 text-center', OFFSCREEN_CHEAP)}>
-        <Tilt className="aspect-square w-full overflow-hidden rounded-full shadow-float">
-          <Link href={`/artist?id=${artist.id}`} aria-label={artist.name} className="block size-full">
+        <div className="relative aspect-square w-full overflow-hidden rounded-full shadow-float">
+          <Link href={`/library/artist?id=${artist.id}`} aria-label={artist.name} className="block size-full">
             <Artwork hash={artist.artworkHash} className="size-full" />
           </Link>
           <PlayOverlay label={`Shuffle ${artist.name}`} onPlay={play} round />
-        </Tilt>
+        </div>
         <div className="flex min-w-0 flex-col">
-          <Link href={`/artist?id=${artist.id}`} className="truncate text-sm font-medium text-fg hover:underline">
+          <Link href={`/library/artist?id=${artist.id}`} className="truncate text-[15px] font-semibold text-fg hover:underline">
             {artist.name}
           </Link>
           <span className="truncate text-xs text-fg-muted">
-            {pluralize(artist.albumCount, 'album')} · {pluralize(artist.trackCount, 'song')}
+            {pluralize(artist.albumCount, 'album')}, {pluralize(artist.trackCount, 'song')}
           </span>
         </div>
       </div>

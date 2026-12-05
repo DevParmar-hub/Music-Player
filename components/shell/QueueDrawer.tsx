@@ -45,7 +45,7 @@ export function QueueDrawer() {
           className="absolute inset-y-0 right-0 z-20 flex w-[360px] flex-col border-l border-border bg-surface/85 shadow-float backdrop-blur-2xl"
         >
           <header className="flex items-center justify-between px-5 pt-5 pb-3">
-            <h2 className="font-display text-2xl">Up next</h2>
+            <h2 className="text-2xl font-bold tracking-[-0.01em]">Up next</h2>
             <IconButton label="Close queue" size="sm" onClick={() => setOpen(false)}>
               <X className="size-4" />
             </IconButton>
@@ -81,8 +81,8 @@ function QueueContents() {
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <section aria-label="Now playing" className="px-5 pb-4">
-        <p className="mb-2 text-xs tracking-wide text-fg-subtle uppercase">
-          Now playing{source && <span className="normal-case"> · {source}</span>}
+        <p className="mb-2 text-sm font-medium text-fg-muted">
+          {source ? `Playing from ${source}` : 'Now playing'}
         </p>
         <div className="flex items-center gap-3 rounded-2xl bg-love-soft p-2.5">
           <Artwork hash={current.track.artworkHash} className="size-12 shrink-0 rounded-lg" />
@@ -97,8 +97,8 @@ function QueueContents() {
       </section>
 
       <div className="flex items-center justify-between px-5 pb-2">
-        <p className="text-xs tracking-wide text-fg-subtle uppercase">
-          Next · {upcomingCount.toLocaleString()} song{upcomingCount === 1 ? '' : 's'}
+        <p className="text-sm font-medium text-fg-muted">
+          Next up: {upcomingCount.toLocaleString()} song{upcomingCount === 1 ? '' : 's'}
         </p>
         {upcomingCount > 0 && (
           <Button size="sm" variant="ghost" onClick={clearUpcoming} className="-mr-2 h-7">

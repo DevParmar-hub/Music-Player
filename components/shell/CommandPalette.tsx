@@ -40,7 +40,7 @@ interface Action {
   run: () => void;
 }
 
-const GROUP = '[&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pt-3 [&_[cmdk-group-heading]]:pb-1.5 [&_[cmdk-group-heading]]:text-[11px] [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:tracking-wider [&_[cmdk-group-heading]]:text-fg-subtle [&_[cmdk-group-heading]]:uppercase';
+const GROUP = '[&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pt-3 [&_[cmdk-group-heading]]:pb-1.5 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-fg-subtle';
 const ITEM = 'flex h-11 cursor-default items-center gap-3 rounded-xl px-3 text-sm text-fg select-none data-[selected=true]:bg-surface-2';
 
 /** Ctrl+K: search the library and run any command from the keyboard. */
@@ -66,7 +66,7 @@ export function CommandPalette() {
       label="Search and commands"
       shouldFilter={false}
       loop
-      overlayClassName="fixed inset-0 z-50 bg-ink-950/45 backdrop-blur-sm animate-[menu-in_140ms_ease-out]"
+      overlayClassName="fixed inset-0 z-50 bg-black/45 backdrop-blur-sm animate-[menu-in_140ms_ease-out]"
       contentClassName="fixed top-[14vh] left-1/2 z-50 w-[min(640px,calc(100vw-32px))] -translate-x-1/2 animate-[menu-in_160ms_ease-out] overflow-hidden rounded-3xl border border-border bg-surface/95 shadow-float backdrop-blur-2xl"
     >
       {/* Remounted per opening, so each search starts blank. */}
@@ -100,11 +100,11 @@ function PaletteBody({ close }: { close: () => void }) {
     const theme = useSettings.getState().update;
     const list: Action[] = [
       { id: 'home', label: 'Home', icon: House, group: 'Go to', run: go('/') },
-      { id: 'songs', label: 'Songs', icon: Music2, group: 'Go to', run: go('/songs') },
-      { id: 'liked', label: 'Liked songs', icon: Heart, group: 'Go to', run: go('/songs?liked=1') },
-      { id: 'albums', label: 'Albums', icon: Disc3, group: 'Go to', run: go('/albums') },
-      { id: 'artists', label: 'Artists', icon: MicVocal, group: 'Go to', run: go('/artists') },
-      { id: 'playlists', label: 'Playlists', icon: ListMusic, group: 'Go to', run: go('/playlists') },
+      { id: 'songs', label: 'Songs', icon: Music2, group: 'Go to', run: go('/library/songs') },
+      { id: 'liked', label: 'Liked songs', icon: Heart, group: 'Go to', run: go('/library/songs?liked=1') },
+      { id: 'albums', label: 'Albums', icon: Disc3, group: 'Go to', run: go('/library/albums') },
+      { id: 'artists', label: 'Artists', icon: MicVocal, group: 'Go to', run: go('/library/artists') },
+      { id: 'playlists', label: 'Playlists', icon: ListMusic, group: 'Go to', run: go('/library/playlists') },
       { id: 'manager', label: 'Library manager', icon: FolderCog, group: 'Go to', run: go('/manager') },
       { id: 'settings', label: 'Settings', icon: Settings, group: 'Go to', run: go('/settings') },
       {
@@ -139,7 +139,7 @@ function PaletteBody({ close }: { close: () => void }) {
     const context = track.albumId !== null ? albumTracks(tracks, track.albumId) : [track];
     usePlayer.getState().playTracks(context, {
       startIndex: Math.max(0, context.findIndex((item) => item.id === track.id)),
-      source: track.albumTitle ? `Album · ${track.albumTitle}` : 'Search',
+      source: track.albumTitle ?? 'Search',
     });
   };
 
@@ -171,7 +171,7 @@ function PaletteBody({ close }: { close: () => void }) {
             {results.tracks.map((track) => (
               <Command.Item key={`t${track.id}`} value={`t${track.id}`} onSelect={() => run(() => playSong(track))} className={ITEM}>
                 <Artwork hash={track.artworkHash} className="size-8 shrink-0 rounded-md" />
-                <ResultText title={track.title} detail={[track.artistName, track.albumTitle].filter(Boolean).join(' · ')} />
+                <ResultText title={track.title} detail={[track.artistName, track.albumTitle].filter(Boolean).join(', ')} />
                 <Hint>Play</Hint>
               </Command.Item>
             ))}
@@ -181,7 +181,7 @@ function PaletteBody({ close }: { close: () => void }) {
         {results.albums.length > 0 && (
           <Command.Group heading="Albums" className={GROUP}>
             {results.albums.map((album) => (
-              <Command.Item key={`a${album.id}`} value={`a${album.id}`} onSelect={() => run(() => router.push(`/album?id=${album.id}`))} className={ITEM}>
+              <Command.Item key={`a${album.id}`} value={`a${album.id}`} onSelect={() => run(() => router.push(`/library/album?id=${album.id}`))} className={ITEM}>
                 <Artwork hash={album.artworkHash} className="size-8 shrink-0 rounded-md" />
                 <ResultText title={album.title} detail={album.artistName ?? 'Various artists'} />
                 <Hint>Open</Hint>
@@ -193,7 +193,7 @@ function PaletteBody({ close }: { close: () => void }) {
         {results.artists.length > 0 && (
           <Command.Group heading="Artists" className={GROUP}>
             {results.artists.map((artist) => (
-              <Command.Item key={`r${artist.id}`} value={`r${artist.id}`} onSelect={() => run(() => router.push(`/artist?id=${artist.id}`))} className={ITEM}>
+              <Command.Item key={`r${artist.id}`} value={`r${artist.id}`} onSelect={() => run(() => router.push(`/library/artist?id=${artist.id}`))} className={ITEM}>
                 <Artwork hash={artist.artworkHash} className="size-8 shrink-0 rounded-full" />
                 <ResultText title={artist.name} detail={`${artist.trackCount.toLocaleString()} songs`} />
                 <Hint>Open</Hint>

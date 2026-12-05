@@ -12,13 +12,17 @@ export type NowPlayingMode = 'vinyl' | 'studio';
 export type MotionLevel = 'full' | 'calm' | 'off';
 /** Seconds of overlap between songs; 0 = gapless handover. */
 export type CrossfadeSeconds = 0 | 3 | 6 | 9;
+export type LibrarySection = 'songs' | 'albums' | 'artists' | 'playlists';
 
 export interface Settings {
   theme: ThemePreference;
   nowPlayingMode: NowPlayingMode;
   motion: MotionLevel;
-  railCollapsed: boolean;
+  /** The CD changer slid into the wall, leaving only a tab. */
+  changerTucked: boolean;
   crossfade: CrossfadeSeconds;
+  /** Where Library reopens: the section last visited. */
+  librarySection: LibrarySection;
 }
 
 export const THEME_STORAGE_KEY = 'theme';
@@ -27,8 +31,9 @@ const DEFAULTS: Settings = {
   theme: 'system',
   nowPlayingMode: 'vinyl',
   motion: 'full',
-  railCollapsed: false,
+  changerTucked: false,
   crossfade: 0,
+  librarySection: 'songs',
 };
 
 // Values read from the database are validated, so a stale or
@@ -37,8 +42,9 @@ const ALLOWED: { [K in keyof Settings]: readonly Settings[K][] } = {
   theme: ['system', 'dark', 'light'],
   nowPlayingMode: ['vinyl', 'studio'],
   motion: ['full', 'calm', 'off'],
-  railCollapsed: [true, false],
+  changerTucked: [true, false],
   crossfade: [0, 3, 6, 9],
+  librarySection: ['songs', 'albums', 'artists', 'playlists'],
 };
 
 interface SettingsStore extends Settings {

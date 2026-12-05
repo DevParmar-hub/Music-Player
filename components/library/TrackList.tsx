@@ -167,7 +167,7 @@ function HeaderRow({ variant }: { variant: TrackListVariant }) {
     <div
       aria-hidden="true"
       className={cn(
-        'grid h-9 items-center gap-3 border-b border-border px-3 text-[11px] font-medium tracking-wider text-fg-subtle uppercase',
+        'grid h-9 items-center gap-3 border-b border-border px-3 text-xs font-medium text-fg-subtle',
         GRID[variant],
       )}
     >
@@ -264,7 +264,7 @@ const TrackRow = memo(function TrackRow({
               <span className="truncate text-xs text-fg-muted">
                 {track.artistId !== null ? (
                   <Link
-                    href={`/artist?id=${track.artistId}`}
+                    href={`/library/artist?id=${track.artistId}`}
                     tabIndex={-1}
                     onClick={(event) => event.stopPropagation()}
                     className="hover:text-fg hover:underline"
@@ -283,7 +283,7 @@ const TrackRow = memo(function TrackRow({
           <span className="truncate text-sm text-fg-muted max-lg:hidden">
             {track.albumId !== null ? (
               <Link
-                href={`/album?id=${track.albumId}`}
+                href={`/library/album?id=${track.albumId}`}
                 tabIndex={-1}
                 className="hover:text-fg hover:underline"
               >

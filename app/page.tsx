@@ -2,9 +2,10 @@
 
 import Link from 'next/link';
 import { useMemo, useSyncExternalStore, type ReactNode } from 'react';
-import { ArrowRight, Heart, Play, Shuffle } from 'lucide-react';
+import { Heart, Play, Shuffle } from 'lucide-react';
 
 import { AlbumCard } from '@/components/library/Cards';
+import { LibraryGate } from '@/components/library/LibraryGate';
 import { ScanProgressCard } from '@/components/library/ScanProgressCard';
 import { TrackList } from '@/components/library/TrackList';
 import { TrackMenu } from '@/components/library/TrackMenu';
@@ -14,14 +15,7 @@ import { PlayingBars } from '@/components/player/PlayingBars';
 import { Button } from '@/components/ui/Button';
 import { Page, PageHeader } from '@/components/ui/PageHeader';
 import { cn } from '@/lib/cn';
-import {
-  albumAddedDates,
-  describeDuration,
-  groupByAlbum,
-  pluralize,
-  sortAlbums,
-  totalDuration,
-} from '@/lib/library/select';
+import { albumAddedDates, groupByAlbum, pluralize, sortAlbums } from '@/lib/library/select';
 import { usePlayer } from '@/lib/player/store';
 import { useLibrary } from '@/lib/stores/library';
 import { useScan } from '@/lib/stores/scan';
@@ -46,6 +40,14 @@ export default function Home() {
   const status = useLibrary((state) => state.status);
   const hasTracks = useLibrary((state) => state.tracks.length > 0);
 
+  // Errors (such as the browser preview) explain themselves.
+  if (status === 'error') {
+    return (
+      <Page>
+        <LibraryGate>{null}</LibraryGate>
+      </Page>
+    );
+  }
   if (status !== 'ready') return null;
   return hasTracks ? <LibraryHome /> : <Welcome />;
 }
@@ -83,9 +85,8 @@ function LibraryHome() {
   return (
     <Page>
       <PageHeader
-        eyebrow="Home"
         title={title}
-        description={`${pluralize(tracks.length, 'song')} · ${pluralize(albums.length, 'album')} · ${describeDuration(totalDuration(tracks))}`}
+        description={`${pluralize(tracks.length, 'song')} across ${pluralize(albums.length, 'album')}.`}
         actions={
           <Button variant="primary" icon={<Shuffle className="size-4" />} onClick={shuffleAll}>
             Shuffle all
@@ -106,7 +107,7 @@ function LibraryHome() {
       )}
 
       {shelves.recentAlbums.length > 0 && (
-        <Shelf title="Recently added" href="/albums">
+        <Shelf title="Recently added" href="/library/albums" linkLabel="All albums">
           <div className="-mx-2 grid snap-x auto-cols-[176px] grid-flow-col gap-6 overflow-x-auto px-2 pt-2 pb-4">
             {shelves.recentAlbums.map((album) => (
               <div key={album.id} className="snap-start">
@@ -129,14 +130,24 @@ function LibraryHome() {
   );
 }
 
-function Shelf({ title, href, children }: { title: string; href?: string; children: ReactNode }) {
+function Shelf({
+  title,
+  href,
+  linkLabel,
+  children,
+}: {
+  title: string;
+  href?: string;
+  linkLabel?: string;
+  children: ReactNode;
+}) {
   return (
     <section className="flex flex-col gap-4">
       <div className="flex items-baseline justify-between">
-        <h2 className="font-display text-3xl text-fg">{title}</h2>
+        <h2 className="text-2xl font-bold tracking-[-0.01em] text-fg">{title}</h2>
         {href && (
-          <Link href={href} className="flex items-center gap-1 text-sm text-fg-muted hover:text-fg">
-            See all <ArrowRight className="size-3.5" />
+          <Link href={href} className="text-sm font-medium text-accent-text hover:underline">
+            {linkLabel}
           </Link>
         )}
       </div>
@@ -181,13 +192,11 @@ function LikedSongsCard({ liked }: { liked: Track[] }) {
   const play = () => usePlayer.getState().playTracks(liked, { source: 'Liked songs' });
 
   return (
-    <section className="relative isolate flex min-h-56 flex-col justify-end overflow-hidden rounded-3xl border border-border p-6">
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-gradient-to-br from-pink-500/25 via-pink-500/5 to-teal-500/20"
-      />
-      <Heart className="absolute top-6 right-6 size-10 fill-love text-love opacity-80" />
-      <h2 className="font-display text-4xl text-fg">Liked songs</h2>
+    <section className="relative flex min-h-56 flex-col justify-end rounded-2xl bg-surface p-6">
+      <Heart className="absolute top-6 right-6 size-9 fill-love text-love" />
+      <h2 className="text-[32px] leading-none font-extrabold tracking-[-0.02em] text-fg [font-stretch:80%]">
+        Liked songs
+      </h2>
       <p className="mt-1 text-sm text-fg-muted">
         {liked.length > 0 ? pluralize(liked.length, 'song') : 'Tap the heart on any song to keep it here.'}
       </p>
@@ -198,7 +207,7 @@ function LikedSongsCard({ liked }: { liked: Track[] }) {
           </Button>
         )}
         <Link
-          href="/songs?liked=1"
+          href="/library/songs?liked=1"
           className="flex h-8 items-center rounded-full border border-border bg-surface-2/60 px-3 text-sm text-fg hover:bg-surface-3"
         >
           Open

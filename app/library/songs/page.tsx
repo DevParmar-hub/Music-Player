@@ -13,11 +13,9 @@ import { Page, PageHeader } from '@/components/ui/PageHeader';
 import { FilterInput, SortMenu } from '@/components/ui/SortMenu';
 import { cn } from '@/lib/cn';
 import {
-  describeDuration,
   normalize,
   pluralize,
   sortTracks,
-  totalDuration,
   type SortDirection,
   type TrackSortKey,
 } from '@/lib/library/select';
@@ -81,11 +79,8 @@ function Songs() {
   return (
     <Page>
       <PageHeader
-        eyebrow="Library"
         title={title}
-        description={
-          visible.length > 0 && `${pluralize(visible.length, 'song')} · ${describeDuration(totalDuration(visible))}`
-        }
+        count={visible.length > 0 && pluralize(visible.length, 'song')}
         actions={
           visible.length > 0 && (
             <>
@@ -106,7 +101,7 @@ function Songs() {
             <div className="flex items-center gap-2">
               <FilterInput value={filter} onChange={setFilter} placeholder={`Filter ${title.toLowerCase()}`} />
               <Link
-                href={likedOnly ? '/songs' : '/songs?liked=1'}
+                href={likedOnly ? '/library/songs' : '/library/songs?liked=1'}
                 aria-pressed={likedOnly}
                 className={cn(
                   'flex h-9 items-center gap-1.5 rounded-full border px-3.5 text-sm transition-colors',

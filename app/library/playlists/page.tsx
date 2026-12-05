@@ -7,7 +7,6 @@ import { UpcomingPage } from '@/components/ui/UpcomingPage';
 export default function PlaylistsPage() {
   return (
     <UpcomingPage
-      eyebrow="Library"
       title="Playlists"
       icon={<ListMusic className="size-6" />}
       heading="Playlists, coming in Stage 6"
